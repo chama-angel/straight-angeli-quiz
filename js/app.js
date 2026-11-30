@@ -17,12 +17,15 @@ var Q=[
  ['落ち込んだとき、どうする？',[['好きな曲をひたすらリピート🎧','ho'],['友だちに話してスッキリ','sn'],['ぐっすり寝てリセット😴','ak'],['甘いものでご褒美🍰','nk']]]
 ];
 var P={n:'nene',h:'himari',s:'seira',a:'arisa',k:'an',o:'aoi'};
+var EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP','svg'];
+function loadImg(img,fb){if(!img)return;var base=img.dataset.base,i=0;img.onerror=function(){i++;if(i<EXT.length){img.src=base+'.'+EXT[i]}else{fb(img)}};img.src=base+'.'+EXT[0]}
 var order=['n','h','s','a','k','o'],st,app=document.getElementById('app');
 function dots(){return '<div class="dots">'+order.map(function(k){return '<i style="background:'+M[k].c+'"></i>'}).join('')+'</div>'}
 function start(){
   st={i:0,sc:{n:0,h:0,s:0,a:0,k:0,o:0}};
-  app.innerHTML='<div class="card"><div class="logo-wrap"><img class="logo-img" src="img/logo.png" alt="Straight Angeli" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'wing\',textContent:\'🪽\'}))"></div><h1>あなたの運命の<br>推しメン診断</h1>'+dots()+
+  app.innerHTML='<div class="card"><div class="logo-wrap"><img class="logo-img" data-base="img/logo" alt="Straight Angeli"></div><h1>あなたの運命の<br>推しメン診断</h1>'+dots()+
   '<p class="lead">8つの質問に答えるだけ♡<br>6人の中から、あなたにぴったりの<br>“運命の推し”を見つけちゃおう！</p><button class="btn" id="go">診断スタート ✦</button></div>';
+  loadImg(app.querySelector('.logo-img'),function(el){el.replaceWith(Object.assign(document.createElement('div'),{className:'wing',textContent:'🪽'}))});
   document.getElementById('go').onclick=ask;
 }
 function ask(){
@@ -38,7 +41,7 @@ function ask(){
   });
 }
 function wait(){
-  app.innerHTML='<div class="card load"><div class="wing">🪽</div><h1 style="font-size:20px">天使が推しを探しています…</h1><p class="lead">ふわふわ ✦ きらきら ✦ ふわふわ</p></div>';
+  app.innerHTML='<div class="card load"><div class="wing">🪽</div><h1 style="font-size:20px">天使が推しを探しています…</h1></div>';
   setTimeout(result,1500);
 }
 function result(){
@@ -47,11 +50,12 @@ function result(){
   var pct=Math.min(99,Math.round(72+27*Math.min(1,st.sc[top]/9)));
   var sub=r.slice(1,3).map(function(x){return '<span>'+M[x.k].e+' '+M[x.k].name+'</span>'}).join('');
   var txt='私の運命の推しメンは「'+m.name+'」'+m.e+'（相性'+pct+'%）でした！\n'+m.type+'\n#推しメン診断 #ストアン #StraightAngeli';
-  app.innerHTML='<div class="card res" style="--c:'+m.c+'"><span class="badge">YOUR OSHI ✦ 運命の推し</span><div class="hero"><img src="img/members/'+P[top]+'.jpg" alt="'+m.name+'" onerror="this.replaceWith(document.createTextNode(\''+m.e+'\'))"></div>'+
+  app.innerHTML='<div class="card res" style="--c:'+m.c+'"><span class="badge">YOUR OSHI ✦ 運命の推し</span><div class="hero"><img data-base="img/members/'+P[top]+'" alt="'+m.name+'"></div>'+
   '<div class="name">'+m.name+'</div><div class="kana">'+m.kana+'</div><div class="type">'+m.type+'</div>'+
   '<div class="pct"><span>相性</span><div><b id="bar"></b></div><em>'+pct+'%</em></div><div class="desc">'+m.desc+'</div>'+
   '<div style="font-size:12px;color:var(--sub);font-weight:700">気になる次点の推し♡</div><div class="rank">'+sub+'</div>'+
   '<button class="btn" id="sh">結果をシェアする 💌</button><button class="btn ghost" id="re">もう一度診断する</button></div>';
+  loadImg(app.querySelector('.hero img'),function(el){el.replaceWith(document.createTextNode(m.e))});
   setTimeout(function(){var b=document.getElementById('bar');if(b)b.style.width=pct+'%'},50);
   document.getElementById('re').onclick=start;
   document.getElementById('sh').onclick=function(){
