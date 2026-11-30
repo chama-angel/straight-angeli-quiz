@@ -16,11 +16,12 @@ var Q=[
  ['いま食べたいスイーツは？',[['いちごたっぷりショート🍓','no'],['ふわふわパンケーキ🥞','ak'],['ひんやりアイス🍨','sh'],['カラフルマカロン','kn']]],
  ['落ち込んだとき、どうする？',[['好きな曲をひたすらリピート🎧','ho'],['友だちに話してスッキリ','sn'],['ぐっすり寝てリセット😴','ak'],['甘いものでご褒美🍰','nk']]]
 ];
+var P={n:'nene',h:'himari',s:'seira',a:'arisa',k:'an',o:'aoi'};
 var order=['n','h','s','a','k','o'],st,app=document.getElementById('app');
 function dots(){return '<div class="dots">'+order.map(function(k){return '<i style="background:'+M[k].c+'"></i>'}).join('')+'</div>'}
 function start(){
   st={i:0,sc:{n:0,h:0,s:0,a:0,k:0,o:0}};
-  app.innerHTML='<div class="card"><div class="wing">🪽</div><h1>あなたの運命の<br>推しメン診断</h1>'+dots()+
+  app.innerHTML='<div class="card"><div class="logo-wrap"><img class="logo-img" src="img/logo.png" alt="Straight Angeli" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'wing\',textContent:\'🪽\'}))"></div><h1>あなたの運命の<br>推しメン診断</h1>'+dots()+
   '<p class="lead">8つの質問に答えるだけ♡<br>6人の中から、あなたにぴったりの<br>“運命の推し”を見つけちゃおう！</p><button class="btn" id="go">診断スタート ✦</button></div>';
   document.getElementById('go').onclick=ask;
 }
@@ -46,7 +47,7 @@ function result(){
   var pct=Math.min(99,Math.round(72+27*Math.min(1,st.sc[top]/9)));
   var sub=r.slice(1,3).map(function(x){return '<span>'+M[x.k].e+' '+M[x.k].name+'</span>'}).join('');
   var txt='私の運命の推しメンは「'+m.name+'」'+m.e+'（相性'+pct+'%）でした！\n'+m.type+'\n#推しメン診断 #ストアン #StraightAngeli';
-  app.innerHTML='<div class="card res" style="--c:'+m.c+'"><span class="badge">YOUR OSHI ✦ 運命の推し</span><div class="hero">'+m.e+'</div>'+
+  app.innerHTML='<div class="card res" style="--c:'+m.c+'"><span class="badge">YOUR OSHI ✦ 運命の推し</span><div class="hero"><img src="img/members/'+P[top]+'.jpg" alt="'+m.name+'" onerror="this.replaceWith(document.createTextNode(\''+m.e+'\'))"></div>'+
   '<div class="name">'+m.name+'</div><div class="kana">'+m.kana+'</div><div class="type">'+m.type+'</div>'+
   '<div class="pct"><span>相性</span><div><b id="bar"></b></div><em>'+pct+'%</em></div><div class="desc">'+m.desc+'</div>'+
   '<div style="font-size:12px;color:var(--sub);font-weight:700">気になる次点の推し♡</div><div class="rank">'+sub+'</div>'+
