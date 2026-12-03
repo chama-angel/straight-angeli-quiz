@@ -20,6 +20,12 @@ var M={
     nick:'あおい',color:'ローズレッド',bd:'2006.10.31',star:'さそり座',pref:'大阪府',
     d:''}
 };
+/* おすすめ楽曲：公式チャンネルのMV。追加する場合は {t:'曲名',id:'YouTubeの動画ID'} を足してください */
+var MV=[
+ {t:'魔法のアンブレラ',id:'Vh3LgAijkss'},
+ {t:'STARlighT',id:'-4-k0PvgjLk'},
+ {t:'僕ら羽ばたいた日',id:'TIgxLqTXUxQ'}
+];
 var order=['n','h','s','a','k','o'];
 var Q=[
  ['推しに一番求めるものは？',[['一緒にいると元気になれる明るさ','n'],['ステージで輝く圧倒的なパフォーマンス','h'],['見ているだけで癒やされる雰囲気','s'],['努力を続ける真っすぐな姿勢','a'],['思わず笑ってしまう親しみやすさ','k'],['自分の世界観をしっかり持っている個性','o']]],
@@ -56,14 +62,14 @@ function ask(){
   });
 }
 function wait(){
-  app.innerHTML='<div class="card load"><div class="wing">🪽</div><h1 style="font-size:20px">天使が推しを探しています…</h1></div>';
+  app.innerHTML='<div class="card load"><div class="wing">🪽</div><h1 style="font-size:20px">あなたの推しを診断しています…</h1></div>';
   setTimeout(result,1400);
 }
 function row(l,v){return '<dt>'+l+'</dt><dd>'+v+'</dd>'}
 function result(){
   var r=order.map(function(k){return {k:k,s:st.sc[k]+Math.random()*.5}}).sort(function(a,b){return b.s-a.s});
   var top=r[0].k,m=M[top],pct=Math.min(99,Math.round(70+29*Math.min(1,st.sc[top]/7)));
-  var sub=r.slice(1,3).map(function(x){return '<span>'+M[x.k].e+' '+M[x.k].name+'</span>'}).join('');
+  var v=MV[Math.floor(Math.random()*MV.length)];
   var txt='そんな私は「'+m.name+'」推し'+m.e+'（推し度'+pct+'%）でした！\n#推しメン診断 #ストアン #StraightAngeli';
   app.innerHTML='<div class="card res" style="--c:'+m.c+'"><div class="lead2">そんなあなたは…</div>'+
   '<div class="hero"><img data-base="img/members/'+m.p+'" alt="'+m.name+'"></div>'+
@@ -73,8 +79,8 @@ function result(){
   '<div class="prof"><h3>PROFILE</h3><dl>'+row('ニックネーム',m.nick)+row('エンジェルカラー','<i class="cdot"></i>'+m.color)+
   row('生年月日',m.bd+'（'+age(m.bd)+'歳）')+row('星座',m.star)+row('出身地',m.pref)+'</dl></div>'+
   (m.d?'<div class="desc"><b>メンバー紹介</b><br>'+m.d+'</div>':'')+
+  '<div class="mv"><h3>おすすめ楽曲はこちら</h3><div class="mvbox"><iframe src="https://www.youtube.com/embed/'+v.id+'" title="'+v.t+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="mvt">'+v.t+' / Music Video</div></div>'+
   '<a class="btn ghost linkbtn" href="'+m.u+'" target="_blank" rel="noopener">公式プロフィールを見る</a>'+
-  '<div style="font-size:12px;color:var(--sub);font-weight:700;margin-top:18px">気になる次点の推し♡</div><div class="rank">'+sub+'</div>'+
   '<button class="btn" id="sh">結果をシェアする 💌</button><button class="btn ghost" id="re">もう一度診断する</button></div>';
   loadImg(app.querySelector('.hero img'),function(el){el.replaceWith(document.createTextNode(m.e))});
   setTimeout(function(){var b=document.getElementById('bar');if(b)b.style.width=pct+'%'},50);
