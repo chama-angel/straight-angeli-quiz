@@ -1,31 +1,25 @@
 /* 推しメン診断 — データは公式サイトのプロフィールページ掲載の情報です（2026-12 時点）。
    d（メンバー紹介文）は空欄です。公式サイト等で確認できた内容だけを書き足してください。 */
 var M={
- n:{name:'松元寧音',kana:'MATSUMOTO NENE',c:'#ff8fb8',e:'🩷',p:'nene',u:'https://straight-angeli.com/profile/item-33/',
+ n:{name:'松元寧音',kana:'MATSUMOTO NENE',c:'#ff8fb8',e:'🩷',p:'nene',mv:'_62vOlKjj2U',u:'https://straight-angeli.com/profile/item-33/',
     nick:'ねねちゃん、ねねつん',color:'ミルキーピンク',bd:'2005.08.08',star:'しし座',pref:'徳島県',
     d:''},
- h:{name:'織田ひまり',kana:'ORITA HIMARI',c:'#4fb8f5',e:'💙',p:'himari',u:'https://straight-angeli.com/profile/item-31/',
+ h:{name:'織田ひまり',kana:'ORITA HIMARI',c:'#4fb8f5',e:'💙',p:'himari',mv:'fRgiw-qMoiw',u:'https://straight-angeli.com/profile/item-31/',
     nick:'ひまり',color:'アクアブルー',bd:'2006.06.08',star:'ふたご座',pref:'大阪府',
     d:''},
- s:{name:'相羽星良',kana:'AIBA SEIRA',c:'#ff9d3d',e:'🧡',p:'seira',u:'https://straight-angeli.com/profile/item-37/',
+ s:{name:'相羽星良',kana:'AIBA SEIRA',c:'#ff9d3d',e:'🧡',p:'seira',mv:'Ffx4mlrpTwY',u:'https://straight-angeli.com/profile/item-37/',
     nick:'せいら、星ちゃん',color:'アプリコットオレンジ',bd:'2006.08.19',star:'しし座',pref:'東京都',
     d:''},
- a:{name:'吉田有梨沙',kana:'YOSHIDA ARISA',c:'#4fc994',e:'💚',p:'arisa',u:'https://straight-angeli.com/profile/item-34/',
+ a:{name:'吉田有梨沙',kana:'YOSHIDA ARISA',c:'#4fc994',e:'💚',p:'arisa',mv:'Ffx4mlrpTwY',u:'https://straight-angeli.com/profile/item-34/',
     nick:'ありさ',color:'ミントグリーン',bd:'2006.06.09',star:'ふたご座',pref:'大阪府',
     d:''},
- k:{name:'高嶋杏',kana:'TAKASHIMA AN',c:'#f5b800',e:'💛',p:'an',u:'https://straight-angeli.com/profile/item-36/',
+ k:{name:'高嶋杏',kana:'TAKASHIMA AN',c:'#f5b800',e:'💛',p:'an',mv:'aai2XfgbbvI',u:'https://straight-angeli.com/profile/item-36/',
     nick:'あんちゃん',color:'ハニーイエロー',bd:'2007.08.04',star:'しし座',pref:'東京都',
     d:''},
- o:{name:'大山蒼生',kana:'OYAMA AOI',c:'#e5566d',e:'❤️',p:'aoi',u:'https://straight-angeli.com/profile/item-35/',
+ o:{name:'大山蒼生',kana:'OYAMA AOI',c:'#e5566d',e:'❤️',p:'aoi',mv:'XGGOe9sl3Nk',u:'https://straight-angeli.com/profile/item-35/',
     nick:'あおい',color:'ローズレッド',bd:'2006.10.31',star:'さそり座',pref:'大阪府',
     d:''}
 };
-/* おすすめ楽曲：公式チャンネルのMV。追加する場合は {t:'曲名',id:'YouTubeの動画ID'} を足してください */
-var MV=[
- {t:'魔法のアンブレラ',id:'Vh3LgAijkss'},
- {t:'STARlighT',id:'-4-k0PvgjLk'},
- {t:'僕ら羽ばたいた日',id:'TIgxLqTXUxQ'}
-];
 var order=['n','h','s','a','k','o'];
 var Q=[
  ['推しに一番求めるものは？',[['一緒にいると元気になれる明るさ','n'],['ステージで輝く圧倒的なパフォーマンス','h'],['見ているだけで癒やされる雰囲気','s'],['努力を続ける真っすぐな姿勢','a'],['思わず笑ってしまう親しみやすさ','k'],['自分の世界観をしっかり持っている個性','o']]],
@@ -69,17 +63,16 @@ function row(l,v){return '<dt>'+l+'</dt><dd>'+v+'</dd>'}
 function result(){
   var r=order.map(function(k){return {k:k,s:st.sc[k]+Math.random()*.5}}).sort(function(a,b){return b.s-a.s});
   var top=r[0].k,m=M[top],pct=Math.min(99,Math.round(70+29*Math.min(1,st.sc[top]/7)));
-  var v=MV[Math.floor(Math.random()*MV.length)];
   var txt='そんな私は「'+m.name+'」推し'+m.e+'（推し度'+pct+'%）でした！\n#推しメン診断 #ストアン #StraightAngeli';
   app.innerHTML='<div class="card res" style="--c:'+m.c+'"><div class="lead2">そんなあなたは…</div>'+
   '<div class="hero"><img data-base="img/members/'+m.p+'" alt="'+m.name+'"></div>'+
   '<div class="name">'+m.name+'<span>推し！</span></div><div class="kana">'+m.kana+'</div>'+
   '<div class="pct"><span>推し度</span><div><b id="bar"></b></div><em>'+pct+'%</em></div>'+
-  '<div class="desc">'+m.color+'のエンジェルカラーを持つ'+m.name+'さんが、あなたにぴったりの推しメンです。</div>'+
+  '<div class="desc">'+m.color+'のエンジェルカラーを持つ'+m.name+'が、あなたにぴったりの推しメンです。</div>'+
   '<div class="prof"><h3>PROFILE</h3><dl>'+row('ニックネーム',m.nick)+row('エンジェルカラー','<i class="cdot"></i>'+m.color)+
   row('生年月日',m.bd+'（'+age(m.bd)+'歳）')+row('星座',m.star)+row('出身地',m.pref)+'</dl></div>'+
   (m.d?'<div class="desc"><b>メンバー紹介</b><br>'+m.d+'</div>':'')+
-  '<div class="mv"><h3>おすすめ楽曲はこちら</h3><div class="mvbox"><iframe src="https://www.youtube.com/embed/'+v.id+'" title="'+v.t+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="mvt">'+v.t+' / Music Video</div></div>'+
+  '<div class="mv"><h3>おすすめ楽曲はこちら</h3><div class="mvbox"><iframe src="https://www.youtube.com/embed/'+m.mv+'" title="おすすめ楽曲" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="mvt"><a href="https://youtu.be/'+m.mv+'" target="_blank" rel="noopener">YouTubeで見る</a></div></div>'+
   '<a class="btn ghost linkbtn" href="'+m.u+'" target="_blank" rel="noopener">公式プロフィールを見る</a>'+
   '<button class="btn" id="sh">結果をシェアする 💌</button><button class="btn ghost" id="re">もう一度診断する</button></div>';
   loadImg(app.querySelector('.hero img'),function(el){el.replaceWith(document.createTextNode(m.e))});
